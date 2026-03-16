@@ -47,7 +47,7 @@ export function DemoNavigator() {
           name="DemoShowroom"
           component={DemoShowroomScreen}
           options={{
-            tabBarLabel: translate("demoNavigator:componentsTab"),
+            tabBarLabel: translate("demoNavigator:homeTab"),
             tabBarIcon: ({ focused }) => (
               <Icon
                 icon="components"
@@ -62,13 +62,9 @@ export function DemoNavigator() {
           name="DemoCommunity"
           component={DemoCommunityScreen}
           options={{
-            tabBarLabel: translate("demoNavigator:communityTab"),
+            tabBarLabel: translate("demoNavigator:affirmationsTab"),
             tabBarIcon: ({ focused }) => (
-              <Icon
-                icon="community"
-                color={focused ? colors.tint : colors.tintInactive}
-                size={30}
-              />
+              <Icon icon="heart" color={focused ? colors.tint : colors.tintInactive} size={30} />
             ),
           }}
         />
@@ -77,10 +73,10 @@ export function DemoNavigator() {
           name="DemoPodcastList"
           component={DemoPodcastListScreen}
           options={{
-            tabBarAccessibilityLabel: translate("demoNavigator:podcastListTab"),
-            tabBarLabel: translate("demoNavigator:podcastListTab"),
+            tabBarAccessibilityLabel: translate("demoNavigator:visualizeTab"),
+            tabBarLabel: translate("demoNavigator:visualizeTab"),
             tabBarIcon: ({ focused }) => (
-              <Icon icon="podcast" color={focused ? colors.tint : colors.tintInactive} size={30} />
+              <Icon icon="clap" color={focused ? colors.tint : colors.tintInactive} size={30} />
             ),
           }}
         />
@@ -89,9 +85,9 @@ export function DemoNavigator() {
           name="DemoDebug"
           component={DemoDebugScreen}
           options={{
-            tabBarLabel: translate("demoNavigator:debugTab"),
+            tabBarLabel: translate("demoNavigator:gardenTab"),
             tabBarIcon: ({ focused }) => (
-              <Icon icon="debug" color={focused ? colors.tint : colors.tintInactive} size={30} />
+              <Icon icon="podcast" color={focused ? colors.tint : colors.tintInactive} size={30} />
             ),
           }}
         />

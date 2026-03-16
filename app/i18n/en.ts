@@ -2,17 +2,16 @@ import demoEn from "./demo-en"
 
 const en = {
   common: {
-    ok: "OK!",
+    ok: "Continue",
     cancel: "Cancel",
-    back: "Back",
-    logOut: "Log Out",
+    back: "Return",
+    logOut: "Sign Out",
   },
   welcomeScreen: {
-    postscript:
-      "psst  — This probably isn't what your app looks like. (Unless your designer handed you these screens, and in that case, ship it!)",
-    readyForLaunch: "Your app, almost ready for launch!",
-    exciting: "(ohh, this is exciting!)",
-    letsGo: "Let's go!",
+    postscript: "This is your peaceful space for growth and reflection.",
+    readyForLaunch: "Welcome to your digital sanctuary!",
+    exciting: "Your journey begins now",
+    letsGo: "Begin Your Journey",
   },
   errorScreen: {
     title: "Something went wrong!",
@@ -33,21 +32,25 @@ const en = {
     invalidEmail: "Invalid email address.",
   },
   loginScreen: {
-    logIn: "Log In",
-    enterDetails:
-      "Enter your details below to unlock top secret info. You'll never guess what we've got waiting. Or maybe you will; it's not rocket science here.",
+    logIn: "Enter Your Sanctuary",
+    enterDetails: "Welcome home, enter your details to begin your journey of inner peace.",
     emailFieldLabel: "Email",
     passwordFieldLabel: "Password",
-    emailFieldPlaceholder: "Enter your email address",
-    passwordFieldPlaceholder: "Super secret password here",
-    tapToLogIn: "Tap to log in!",
-    hint: "Hint: you can use any email address and your favorite password :)",
+    emailFieldPlaceholder: "Your sanctuary email",
+    passwordFieldPlaceholder: "Your peaceful password",
+    tapToLogIn: "Enter Your Sanctuary",
+    hint: "Welcome to your journey of inner peace",
   },
   demoNavigator: {
     componentsTab: "Components",
     debugTab: "Debug",
     communityTab: "Community",
     podcastListTab: "Podcast",
+    affirmationsTab: "Affirmations",
+    journalTab: "Journal",
+    visualizeTab: "Visualize",
+    homeTab: "Home",
+    gardenTab: "Garden",
   },
   demoCommunityScreen: {
     title: "Connect with the community",

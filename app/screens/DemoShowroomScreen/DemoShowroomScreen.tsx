@@ -27,7 +27,7 @@ import * as Demos from "./demos"
 import { DrawerIconButton } from "./DrawerIconButton"
 import SectionListWithKeyboardAwareScrollView from "./SectionListWithKeyboardAwareScrollView"
 
-const logo = require("@assets/images/logo.png")
+const logo = require("@assets/images/avchetana-logo.png")
 
 interface DemoListItem {
   item: { name: string; useCases: string[] }
@@ -297,7 +297,7 @@ const $heading: ThemedStyle<ViewStyle> = ({ spacing }) => ({
 })
 
 const $logoImage: ImageStyle = {
-  height: 42,
+  height: 52,
   width: 77,
 }
 
