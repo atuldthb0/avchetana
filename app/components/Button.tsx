@@ -213,19 +213,26 @@ const $viewPresets: Record<Presets, ThemedStyleArray<ViewStyle>> = {
     $baseViewStyle,
     ({ colors }) => ({
       borderWidth: 1,
-      borderColor: colors.palette.neutral400,
-      backgroundColor: colors.palette.neutral100,
+      borderColor: colors.avchetana.softGold,
+      backgroundColor: colors.avchetana.mistGray,
+      ...$styles.customShadow,
     }),
   ],
   filled: [
     $styles.row,
     $baseViewStyle,
-    ({ colors }) => ({ backgroundColor: colors.palette.neutral300 }),
+    ({ colors }) => ({
+      backgroundColor: colors.avchetana.forestGreen,
+      ...$styles.customShadow,
+    }),
   ],
   reversed: [
     $styles.row,
     $baseViewStyle,
-    ({ colors }) => ({ backgroundColor: colors.palette.neutral800 }),
+    ({ colors }) => ({
+      backgroundColor: colors.avchetana.refinedGold,
+      ...$styles.customShadow,
+    }),
   ],
 }
 

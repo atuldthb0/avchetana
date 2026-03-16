@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-green: #3A5A40;
+      --refined-gold: #C9A876;
+      --soft-sage: #E8EFE6;
+      --mist-gray: #F5F7F3;
+      --muted-sage: #6B7C6B;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #E8EFE6;
+    }
+    .font-lora {
+      font-family: 'Lora', serif;
+    }
+    .font-sans {
+      font-family: 'Open Sans', sans-serif;
+    }
+    .bg-main {
+      background: linear-gradient(180deg, #E8EFE6 0%, #F5F7F3 100%);
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .glow-gold:hover {
+      box-shadow: 0 0 15px rgba(201, 168, 118, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="w-full h-screen flex flex-col bg-main relative overflow-hidden">
+    <!-- Background Decorative Element -->
+    <div class="absolute -top-20 -right-20 opacity-10">
+      <iconify-icon icon="ph:leaf-thin" class="text-[300px] text-[#3A5A40] rotate-45"></iconify-icon>
+    </div>
+    
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col items-center justify-center px-8 text-center pt-14">
+      <!-- Logo Section -->
+      <div class="relative mb-10 animate-float">
+        <div class="w-24 h-24 rounded-full bg-[#3A5A40] flex items-center justify-center relative z-10 shadow-[0_4px_12px_rgba(58,90,64,0.1)]">
+          <iconify-icon icon="ph:lotus-fill" class="text-5xl text-[#E8EFE6]"></iconify-icon>
+        </div>
+        <!-- Gold Accent Ring -->
+        <div class="absolute inset-0 w-24 h-24 rounded-full border-2 border-[#C9A876] scale-110 opacity-30"></div>
+      </div>
+
+      <!-- Typography Section -->
+      <div class="space-y-4">
+        <h1 class="font-lora text-[40px] font-bold tracking-tight text-[#3A5A40] leading-none">
+          Avchetana
+        </h1>
+        <div class="flex items-center justify-center gap-3">
+          <div class="h-[1px] w-8 bg-[#E5D8C4]"></div>
+          <p class="font-sans text-[15px] tracking-[0.1em] uppercase text-[#6B7C6B] font-semibold">
+            Nurturing Inner Peace
+          </p>
+          <div class="h-[1px] w-8 bg-[#E5D8C4]"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Action Section -->
+    <footer class="shrink-0 px-8 pb-[60px] flex flex-col items-center">
+      <a href="#" id="cta-begin-journey" class="w-full flex items-center justify-center gap-2 bg-[#3A5A40] text-[#F5F7F3] font-sans font-semibold py-4 px-8 rounded-[24px] shadow-[0_2px_8px_rgba(58,90,64,0.15)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] glow-gold">
+        <span>Begin Your Journey</span>
+        <iconify-icon icon="ph:arrow-right-bold" class="text-lg"></iconify-icon>
+      </a>
+      
+      <!-- Sub-text -->
+      <p class="mt-6 font-sans text-[12px] text-[#6B7C6B] opacity-70">
+        Welcome to your digital sanctuary
+      </p>
+    </footer>
+
+    <!-- Decorative Bottom Detail -->
+    <div class="absolute bottom-[-50px] left-[-30px] opacity-10">
+      <iconify-icon icon="ph:leaf-thin" class="text-[200px] text-[#3A5A40] -rotate-12"></iconify-icon>
+    </div>
+  </div>
+</body>
+</html>

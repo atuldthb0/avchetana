@@ -1,4 +1,13 @@
 const palette = {
+  // Avchetana Theme Colors
+  forestGreen: "#3A5A40",
+  refinedGold: "#C9A876",
+  softSage: "#E8EFE6",
+  mistGray: "#F5F7F3",
+  mutedSage: "#6B7C6B",
+  softGold: "#E5D8C4",
+
+  // Original palette for fallback
   neutral100: "#FFFFFF",
   neutral200: "#F4F2F1",
   neutral300: "#D7CEC9",
@@ -49,31 +58,31 @@ export const colors = {
   /**
    * The default text color in many components.
    */
-  text: palette.neutral800,
+  text: palette.forestGreen,
   /**
    * Secondary text information.
    */
-  textDim: palette.neutral600,
+  textDim: palette.mutedSage,
   /**
    * The default color of the screen background.
    */
-  background: palette.neutral200,
+  background: palette.softSage,
   /**
    * The default border color.
    */
-  border: palette.neutral400,
+  border: palette.softGold,
   /**
    * The main tinting color.
    */
-  tint: palette.primary500,
+  tint: palette.refinedGold,
   /**
    * The inactive tinting color.
    */
-  tintInactive: palette.neutral300,
+  tintInactive: palette.mutedSage,
   /**
    * A subtle color used for lines.
    */
-  separator: palette.neutral300,
+  separator: palette.softGold,
   /**
    * Error messages.
    */
@@ -82,4 +91,15 @@ export const colors = {
    * Error Background.
    */
   errorBackground: palette.angry100,
+  /**
+   * Avchetana Theme Specific Colors
+   */
+  avchetana: {
+    forestGreen: palette.forestGreen,
+    refinedGold: palette.refinedGold,
+    softSage: palette.softSage,
+    mistGray: palette.mistGray,
+    mutedSage: palette.mutedSage,
+    softGold: palette.softGold,
+  },
 } as const

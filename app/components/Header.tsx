@@ -185,7 +185,9 @@ export function Header(props: HeaderProps) {
   const titleContent = titleTx ? translate(titleTx, titleTxOptions) : title
 
   return (
-    <View style={[$container, $containerInsets, { backgroundColor }, $containerStyleOverride]}>
+    <View
+      style={[themed($container), $containerInsets, { backgroundColor }, $containerStyleOverride]}
+    >
       <View style={[$styles.row, $wrapper, $styleOverride]}>
         <HeaderAction
           tx={leftTx}
@@ -278,9 +280,10 @@ const $wrapper: ViewStyle = {
   justifyContent: "space-between",
 }
 
-const $container: ViewStyle = {
+const $container: ThemedStyle<ViewStyle> = ({ colors }) => ({
   width: "100%",
-}
+  backgroundColor: colors.avchetana.softSage,
+})
 
 const $title: TextStyle = {
   textAlign: "center",

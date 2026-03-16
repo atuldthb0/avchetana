@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-green: #3A5A40;
+      --refined-gold: #C9A876;
+      --soft-sage: #E8EFE6;
+      --mist-gray: #F5F7F3;
+      --muted-sage: #6B7C6B;
+      --soft-gold: #E5D8C4;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--soft-sage);
+      font-family: 'Open Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-lora {
+      font-family: 'Lora', serif;
+    }
+    .custom-shadow {
+      box-shadow: 0 2px 8px rgba(58, 90, 64, 0.06);
+    }
+    /* Breathing Circle Animation */
+    .breathing-ring {
+      stroke-dasharray: 565.49;
+      stroke-dashoffset: 565.49;
+      transition: stroke-dashoffset 0.1s linear;
+    }
+    .is-animating .breathing-ring {
+      animation: breathe-stroke 10s linear infinite;
+    }
+    @keyframes breathe-stroke {
+      0% { stroke-dashoffset: 565.49; } /* Start Inhale */
+      40% { stroke-dashoffset: 0; }      /* End Inhale (4s) */
+      100% { stroke-dashoffset: 565.49; } /* End Exhale (6s later) */
+    }
+    .is-animating .breathing-circle {
+      animation: breathe-scale 10s ease-in-out infinite;
+    }
+    @keyframes breathe-scale {
+      0%, 100% { transform: scale(0.9); }
+      40% { transform: scale(1.1); }
+    }
+    .hidden-state {
+      display: none;
+    }
+    /* Custom Range Slider Styling */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #C9A876;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236B7C6B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+  </style>
+</head>
+<body>
+  <div class="w-full h-screen flex flex-col bg-[#E8EFE6]">
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 flex items-center justify-between z-10">
+      <h1 class="font-lora text-[24px] font-bold text-[#3A5A40] tracking-tight flex items-center gap-2">
+        🪷 Sankalpa
+      </h1>
+      <button onclick="window.history.back()" id="nav-close-btn" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/40 text-[#6B7C6B] active:scale-90 transition-transform">
+        <iconify-icon icon="ph:x-bold" class="text-xl"></iconify-icon>
+      </button>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="main-container" class="flex-1 overflow-y-auto px-6 pt-6 space-y-6 pb-20">
+      
+      <!-- VIEW 1: SETUP (Default) -->
+      <div id="view-setup" class="space-y-6">
+        <!-- Caution Section -->
+        <div class="bg-[#F5F1E8] border border-[#E5D8C4] rounded-[12px] p-4 flex gap-3 custom-shadow">
+          <iconify-icon icon="ph:warning-circle-fill" class="text-xl text-[#C9A876] shrink-0 mt-0.5"></iconify-icon>
+          <p class="font-sans text-[14px] leading-relaxed text-[#6B7C6B]">
+            Sankalpa is a deep practice. Ensure you're in a calm, quiet space. This practice requires focus and should not be rushed.
+          </p>
+        </div>
+
+        <!-- Affirmation Selection Card -->
+        <section class="bg-[#F5F7F3] border border-[#E5D8C4] rounded-[12px] p-5 space-y-4 custom-shadow">
+          <div class="space-y-1">
+            <label class="font-sans text-[12px] font-bold text-[#6B7C6B] uppercase tracking-wider">Intention</label>
+            <select id="affirmation-select" class="w-full bg-white border border-[#E5D8C4] rounded-[8px] p-3 text-[14px] text-[#3A5A40] font-sans focus:outline-none focus:ring-1 focus:ring-[#C9A876]">
+              <option value="I am fearless and full of courage.">I am fearless and full of courage.</option>
+              <option value="I attract abundance effortlessly.">I attract abundance effortlessly.</option>
+              <option value="My body radiates perfect health.">My body radiates perfect health.</option>
+            </select>
+          </div>
+          <button class="w-full py-3 bg-[#3A5A40] text-white rounded-[8px] font-sans font-semibold text-[14px] flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+            <iconify-icon icon="ph:microphone-stage-bold" class="text-lg"></iconify-icon>
+            Record Custom Affirmation
+          </button>
+        </section>
+
+        <!-- Breathing Guide Preview Card -->
+        <section class="bg-[#F5F7F3] border border-[#E5D8C4] rounded-[12px] p-5 text-center space-y-6 custom-shadow">
+          <div class="relative flex items-center justify-center py-4">
+            <svg width="200" height="200" viewBox="0 0 200 200" class="transform -rotate-90">
+              <circle cx="100" cy="100" r="90" fill="transparent" stroke="#E5D8C4" stroke-width="4" />
+              <circle cx="100" cy="100" r="90" fill="transparent" stroke="#C9A876" stroke-width="4" stroke-linecap="round" stroke-dasharray="565.49" stroke-dashoffset="565.49" class="breathing-ring" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="font-lora text-[18px] text-[#3A5A40] font-semibold">Breathe</span>
+            </div>
+          </div>
+
+          <div class="flex justify-center gap-8">
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-10 h-10 rounded-full bg-[#3A5A40] flex items-center justify-center text-white font-bold">4</div>
+              <span class="text-[12px] font-bold text-[#6B7C6B] uppercase">Inhale</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-10 h-10 rounded-full bg-[#C9A876] flex items-center justify-center text-white font-bold">6</div>
+              <span class="text-[12px] font-bold text-[#6B7C6B] uppercase">Exhale</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <p class="font-sans text-[14px] text-[#6B7C6B]">Inhale deeply (4 sec)</p>
+            <p class="font-sans text-[14px] text-[#6B7C6B]">Exhale while affirming (6 sec)</p>
+            <p class="font-lora italic text-[14px] text-[#3A5A40] pt-2">Let your affirmation flow with your breath</p>
+          </div>
+        </section>
+
+        <!-- Session Controls Card -->
+        <section class="bg-[#F5F7F3] border border-[#E5D8C4] rounded-[12px] p-5 space-y-6 custom-shadow">
+          <div class="flex items-center justify-between">
+            <label class="font-sans text-[12px] font-bold text-[#3A5A40] uppercase tracking-wider">Cycles</label>
+            <div class="flex items-center gap-4">
+              <button class="w-10 h-10 rounded-full border border-[#3A5A40] text-[#3A5A40] flex items-center justify-center active:scale-90 transition-transform"><iconify-icon icon="ph:minus-bold"></iconify-icon></button>
+              <span id="cycle-count" class="font-sans font-bold text-[16px] text-[#3A5A40]">5 Cycles</span>
+              <button class="w-10 h-10 rounded-full border border-[#3A5A40] text-[#3A5A40] flex items-center justify-center active:scale-90 transition-transform"><iconify-icon icon="ph:plus-bold"></iconify-icon></button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="font-sans text-[12px] font-bold text-[#3A5A40] uppercase tracking-wider">Intensity</label>
+              <select class="w-full bg-white border border-[#E5D8C4] rounded-[8px] p-3 text-[12px] font-bold text-[#3A5A40] focus:outline-none">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-sans text-[12px] font-bold text-[#3A5A40] uppercase tracking-wider">Ambience</label>
+              <select class="w-full bg-white border border-[#E5D8C4] rounded-[8px] p-3 text-[12px] font-bold text-[#3A5A40] focus:outline-none">
+                <option>Nature Sounds</option>
+                <option>Tibetan Bowls</option>
+                <option>Silent</option>
+                <option>Om Chanting</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <button onclick="startSession()" id="start-session-btn" class="w-full py-4 bg-[#3A5A40] text-white rounded-[8px] font-sans font-bold text-[16px] shadow-lg shadow-[#3A5A40]/10 active:scale-[0.98] transition-all">
+          Begin Sankalpa Session
+        </button>
+      </div>
+
+      <!-- VIEW 2: ACTIVE SESSION (Hidden) -->
+      <div id="view-active" class="hidden-state flex flex-col items-center justify-center space-y-10 py-10">
+        <div id="breathing-container" class="relative flex items-center justify-center">
+          <svg width="240" height="240" viewBox="0 0 200 200" class="transform -rotate-90 breathing-circle">
+            <circle cx="100" cy="100" r="90" fill="transparent" stroke="#E5D8C4" stroke-width="4" />
+            <circle cx="100" cy="100" r="90" fill="transparent" stroke="#C9A876" stroke-width="4" stroke-linecap="round" class="breathing-ring" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <p id="breath-label" class="font-sans font-bold text-[#C9A876] text-xl uppercase tracking-widest">Inhale</p>
+          </div>
+        </div>
+
+        <div class="text-center space-y-6 px-4">
+          <h2 id="active-affirmation" class="font-lora italic text-[22px] text-[#3A5A40] leading-relaxed">
+            "I am fearless and full of courage."
+          </h2>
+          
+          <div class="flex flex-col items-center gap-3">
+            <span class="font-sans text-[14px] text-[#6B7C6B] uppercase tracking-[0.2em]">Cycle 2 of 5</span>
+            <div class="flex gap-2">
+              <div class="w-2.5 h-2.5 rounded-full bg-[#C9A876]"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-[#C9A876]"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-[#E5D8C4]"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-[#E5D8C4]"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-[#E5D8C4]"></div>
+            </div>
+            <p class="font-sans font-bold text-[#C9A876] text-lg mt-2">00:32</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 w-full px-4">
+          <button class="flex-1 py-3 border border-[#6B7C6B] text-[#6B7C6B] rounded-full font-bold active:scale-95 transition-all">Pause</button>
+          <button class="flex-1 py-3 border border-[#6B7C6B] text-[#6B7C6B] rounded-full font-bold active:scale-95 transition-all">Skip</button>
+          <button onclick="finishSession()" class="flex-1 py-3 border border-red-200 text-red-500 rounded-full font-bold active:scale-95 transition-all">End</button>
+        </div>
+      </div>
+
+      <!-- VIEW 3: REFLECTION (Hidden) -->
+      <div id="view-reflection" class="hidden-state space-y-6">
+        <div class="text-center py-6">
+          <h2 class="font-lora font-bold text-[24px] text-[#3A5A40]">Beautifully Done. 🙏</h2>
+          <p class="text-[#6B7C6B] font-sans mt-2">Your sacred intention is set.</p>
+        </div>
+
+        <section class="bg-[#F5F7F3] border border-[#E5D8C4] rounded-[12px] p-5 space-y-4 custom-shadow">
+          <div class="grid grid-cols-2 gap-y-4">
+            <div class="space-y-0.5">
+              <p class="text-[11px] font-bold text-[#6B7C6B] uppercase tracking-wider">Cycles</p>
+              <p class="text-[15px] font-bold text-[#3A5A40]">5 ✓</p>
+            </div>
+            <div class="space-y-0.5 text-right">
+              <p class="text-[11px] font-bold text-[#6B7C6B] uppercase tracking-wider">Duration</p>
+              <p class="text-[15px] font-bold text-[#3A5A40]">50 seconds</p>
+            </div>
+            <div class="col-span-2 pt-2 border-t border-[#E5D8C4]/50">
+              <p class="text-[11px] font-bold text-[#6B7C6B] uppercase tracking-wider mb-1">Affirmation</p>
+              <p class="text-[14px] text-[#3A5A40] italic">"I am fearless and full of courage."</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <div class="space-y-2">
+            <label class="font-sans text-[12px] font-bold text-[#3A5A40] uppercase tracking-widest">Personal Reflection</label>
+            <textarea 
+              class="w-full min-h-[140px] bg-[#F5F7F3] border border-[#E5D8C4] rounded-[12px] p-4 text-[#3A5A40] font-sans leading-relaxed focus:outline-none focus:ring-1 focus:ring-[#C9A876] placeholder:text-[#6B7C6B]/40"
+              placeholder="How did this practice feel?"
+            ></textarea>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <label class="font-sans text-[12px] font-bold text-[#3A5A40] uppercase tracking-widest">Mood (1-10)</label>
+              <span class="font-bold text-[#C9A876]" id="mood-value">5</span>
+            </div>
+            <input 
+              type="range" 
+              min="1" 
+              max="10" 
+              value="5" 
+              class="w-full h-1 bg-[#E5D8C4] rounded-full appearance-none cursor-pointer outline-none"
+              oninput="document.getElementById('mood-value').innerText = this.value"
+            >
+          </div>
+        </section>
+
+        <button onclick="window.history.back()" id="btn-save-journal" class="w-full py-4 bg-[#3A5A40] text-white rounded-[8px] font-sans font-bold text-[16px] shadow-lg active:scale-[0.98] transition-all">
+          Save to Journal
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Bottom Spacer -->
+    <div class="shrink-0 pb-[34px]"></div>
+  </div>
+
+  <script>
+    function startSession() {
+      const affirmation = document.getElementById('affirmation-select').value;
+      document.getElementById('active-affirmation').innerText = `"${affirmation}"`;
+      
+      document.getElementById('view-setup').classList.add('hidden-state');
+      document.getElementById('view-active').classList.remove('hidden-state');
+      document.getElementById('breathing-container').classList.add('is-animating');
+      
+      let phase = 'inhale';
+      const label = document.getElementById('breath-label');
+      
+      // Simple loop to simulate inhale/exhale timing
+      setInterval(() => {
+        if (phase === 'inhale') {
+          label.innerText = 'Exhale';
+          label.style.color = '#C9A876';
+          phase = 'exhale';
+        } else {
+          label.innerText = 'Inhale';
+          label.style.color = '#3A5A40';
+          phase = 'inhale';
+        }
+      }, 5000);
+    }
+
+    function finishSession() {
+      document.getElementById('view-active').classList.add('hidden-state');
+      document.getElementById('view-reflection').classList.remove('hidden-state');
+    }
+  </script>
+</body>
+</html>

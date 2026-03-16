@@ -1,4 +1,13 @@
 const palette = {
+  // Avchetana Dark Theme Colors
+  forestGreen: "#2E4A34",
+  refinedGold: "#B89666",
+  softSage: "#2A3A33",
+  mistGray: "#2F3A36",
+  mutedSage: "#8A9A8A",
+  softGold: "#A68F73",
+
+  // Original dark palette for fallback
   neutral900: "#FFFFFF",
   neutral800: "#F4F2F1",
   neutral700: "#D7CEC9",
@@ -38,13 +47,24 @@ const palette = {
 export const colors = {
   palette,
   transparent: "rgba(0, 0, 0, 0)",
-  text: palette.neutral800,
-  textDim: palette.neutral600,
-  background: palette.neutral200,
-  border: palette.neutral400,
-  tint: palette.primary500,
-  tintInactive: palette.neutral300,
-  separator: palette.neutral300,
+  text: palette.forestGreen,
+  textDim: palette.mutedSage,
+  background: palette.softSage,
+  border: palette.softGold,
+  tint: palette.refinedGold,
+  tintInactive: palette.mutedSage,
+  separator: palette.softGold,
   error: palette.angry500,
   errorBackground: palette.angry100,
+  /**
+   * Avchetana Theme Specific Colors
+   */
+  avchetana: {
+    forestGreen: palette.forestGreen,
+    refinedGold: palette.refinedGold,
+    softSage: palette.softSage,
+    mistGray: palette.mistGray,
+    mutedSage: palette.mutedSage,
+    softGold: palette.softGold,
+  },
 } as const

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-green: #3A5A40;
+      --refined-gold: #C9A876;
+      --soft-sage: #E8EFE6;
+      --mist-gray: #F5F7F3;
+      --muted-sage: #6B7C6B;
+      --soft-gold: #E5D8C4;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--soft-sage);
+      font-family: 'Open Sans', sans-serif;
+      overflow: hidden;
+    }
+    .font-lora {
+      font-family: 'Lora', serif;
+    }
+    .font-sans {
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    /* Breathing Animation Sequence (16s total) */
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(58,90,64,0.1); }
+      25%, 50% { transform: scale(1.3); box-shadow: 0 8px 24px rgba(201,168,118,0.2); }
+      75% { transform: scale(1); }
+    }
+
+    .circle-animate {
+      animation: breathe 16s ease-in-out infinite;
+    }
+
+    /* Phase Text Visibility */
+    @keyframes text-phase {
+      0%, 25% { opacity: 0; } /* Inhale 0-4s */
+      0% { content: "Inhale"; opacity: 1; }
+      24% { opacity: 0; }
+      25% { content: "Hold"; opacity: 1; }
+      49% { opacity: 0; }
+      50% { content: "Exhale"; opacity: 1; }
+      74% { opacity: 0; }
+      75% { content: "Pause"; opacity: 1; }
+      99% { opacity: 0; }
+    }
+
+    .phase-text::after {
+      content: "Inhale";
+      animation: text-phase-content 16s linear infinite;
+    }
+
+    @keyframes text-phase-content {
+      0% { content: "Inhale"; opacity: 0; }
+      5% { opacity: 1; }
+      20% { opacity: 1; }
+      25% { content: "Hold"; opacity: 0; }
+      30% { opacity: 1; }
+      45% { opacity: 1; }
+      50% { content: "Exhale"; opacity: 0; }
+      55% { opacity: 1; }
+      70% { opacity: 1; }
+      75% { content: "Pause"; opacity: 0; }
+      80% { opacity: 1; }
+      95% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .custom-shadow {
+      box-shadow: 0 2px 8px rgba(58,90,64,0.06);
+    }
+
+    #completion-overlay {
+      display: none;
+    }
+
+    .btn-active:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <!-- Main App Container -->
+  <div class="w-full h-screen flex flex-col bg-[#E8EFE6] relative overflow-hidden">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 flex items-center justify-between z-10">
+      <a href="#" id="btn-back" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/40 text-[#3A5A40] transition-transform active:scale-90">
+        <iconify-icon icon="ph:arrow-left-bold" class="text-xl"></iconify-icon>
+      </a>
+      <h1 class="font-lora text-[22px] font-bold text-[#3A5A40]">Affirmation Practice</h1>
+      <div class="w-10 text-right">
+        <span id="timer" class="font-sans text-[14px] text-[#6B7C6B] font-semibold">00:45</span>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="flex-1 flex flex-col items-center justify-center px-8 relative">
+      
+      <!-- Breathing Circle -->
+      <div class="relative mb-24">
+        <div class="w-[200px] h-[200px] rounded-full bg-gradient-to-br from-[#E8EFE6] to-[#C9A876] border border-[#E5D8C4] flex items-center justify-center circle-animate">
+          <span class="phase-text font-lora text-[18px] text-[#3A5A40] font-semibold"></span>
+        </div>
+      </div>
+
+      <!-- Affirmation Text -->
+      <div class="text-center max-w-[300px] mb-16">
+        <p class="font-lora italic text-[20px] text-[#3A5A40] leading-relaxed">
+          &ldquo;I am worthy of all the abundance that flows into my life naturally and effortlessly.&rdquo;
+        </p>
+      </div>
+
+      <!-- Cycle Counter -->
+      <div class="flex flex-col items-center space-y-3">
+        <span class="font-sans text-[14px] font-bold text-[#3A5A40] uppercase tracking-wider">Cycle 1 of 5</span>
+        <div class="flex gap-2">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#C9A876]"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-[#E5D8C4]"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-[#E5D8C4]"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-[#E5D8C4]"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-[#E5D8C4]"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Session Controls Footer -->
+    <footer class="shrink-0 pb-[34px] px-6 z-10">
+      <div class="flex items-center gap-3">
+        <button id="btn-pause" class="flex-1 h-[52px] bg-[#3A5A40] text-white rounded-[12px] font-sans font-bold text-[14px] btn-active transition-transform">
+          Pause
+        </button>
+        <button id="btn-skip" class="flex-1 h-[52px] bg-[#3A5A40] text-white rounded-[12px] font-sans font-bold text-[14px] btn-active transition-transform">
+          Skip
+        </button>
+        <button id="btn-end" onclick="document.getElementById('completion-overlay').style.display='flex'" class="flex-1 h-[52px] border-2 border-[#3A5A40] text-[#3A5A40] rounded-[12px] font-sans font-bold text-[14px] btn-active transition-transform">
+          End
+        </button>
+      </div>
+    </footer>
+
+    <!-- Completion Overlay Screen -->
+    <div id="completion-overlay" class="absolute inset-0 bg-[#E8EFE6] z-50 flex flex-col px-8 animate-[fadeIn_0.5s_ease-in-out]">
+      <div class="pt-24 flex-1 flex flex-col">
+        <h2 class="font-lora text-[32px] font-bold text-[#3A5A40] text-center mb-8">Great Job! 🌿</h2>
+        
+        <!-- Session Summary Card -->
+        <div class="bg-[#F5F7F3] border border-[#E5D8C4] rounded-[16px] p-6 custom-shadow space-y-6">
+          <div class="space-y-4">
+            <div class="flex justify-between items-center pb-3 border-b border-[#E5D8C4]/50">
+              <span class="font-sans text-[14px] text-[#6B7C6B]">Cycles Completed</span>
+              <span class="font-sans text-[14px] font-bold text-[#3A5A40]">5</span>
+            </div>
+            <div class="flex justify-between items-center pb-3 border-b border-[#E5D8C4]/50">
+              <span class="font-sans text-[14px] text-[#6B7C6B]">Total Duration</span>
+              <span class="font-sans text-[14px] font-bold text-[#3A5A40]">1:20</span>
+            </div>
+            <div class="space-y-2">
+              <span class="font-sans text-[14px] text-[#6B7C6B]">Affirmation Practiced</span>
+              <p class="font-lora italic text-[15px] text-[#3A5A40] leading-relaxed">
+                "I am worthy of all the abundance that flows into my life naturally and effortlessly."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlay Actions -->
+      <div class="pb-[60px] space-y-4">
+        <button id="cta-journal" class="w-full h-[56px] bg-[#3A5A40] text-white rounded-full font-sans font-bold text-[16px] custom-shadow active:scale-[0.98] transition-all">
+          Journal This Experience
+        </button>
+        <button id="cta-return" onclick="document.getElementById('completion-overlay').style.display='none'" class="w-full h-[56px] border-2 border-[#3A5A40] text-[#3A5A40] rounded-full font-sans font-bold text-[16px] active:scale-[0.98] transition-all">
+          Return to Affirmations
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</body>
+</html>

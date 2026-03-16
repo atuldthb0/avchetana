@@ -19,6 +19,20 @@ export const customFontsToLoad = {
 }
 
 const fonts = {
+  // Avchetana Theme Fonts
+  lora: {
+    // Elegant serif font for headings and quotes
+    normal: "Lora-Regular",
+    italic: "Lora-Italic",
+    bold: "Lora-Bold",
+  },
+  openSans: {
+    // Clean sans-serif font for body text and UI
+    light: "OpenSans-Light",
+    normal: "OpenSans-Regular",
+    medium: "OpenSans-Medium",
+    bold: "OpenSans-Bold",
+  },
   spaceGrotesk: {
     // Cross-platform Google font.
     light: "spaceGroteskLight",
@@ -59,11 +73,19 @@ export const typography = {
   /**
    * The primary font. Used in most places.
    */
-  primary: fonts.spaceGrotesk,
+  primary: fonts.openSans,
   /**
    * An alternate font used for perhaps titles and stuff.
    */
   secondary: Platform.select({ ios: fonts.helveticaNeue, android: fonts.sansSerif }),
+  /**
+   * Elegant serif font for headings, quotes, and emphasis.
+   */
+  lora: fonts.lora,
+  /**
+   * Clean sans-serif font for body text and UI elements.
+   */
+  openSans: fonts.openSans,
   /**
    * Lets get fancy with a monospace font!
    */

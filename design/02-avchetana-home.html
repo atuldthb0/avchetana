@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-lora {
+      font-family: 'Lora', serif;
+    }
+    .font-sans {
+      font-family: 'Open Sans', sans-serif;
+    }
+    .custom-shadow {
+      box-shadow: 0 2px 8px rgba(58, 90, 64, 0.06);
+    }
+    .fab-shadow {
+      box-shadow: 0 4px 12px rgba(58, 90, 64, 0.1);
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="w-full h-screen flex flex-col bg-[#E8EFE6]">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 mb-4">
+      <h1 class="font-lora text-[28px] font-semibold text-[#3A5A40] leading-tight tracking-tight">
+        Good Morning, Gold beard
+      </h1>
+      <p class="font-sans text-[14px] text-[#6B7C6B] mt-1">
+        March 8, 2026 • Day 1, Week 2, Q1 • Early Adulthood (26-50)
+      </p>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto px-6 pb-[120px] space-y-6">
+      
+      <!-- Daily Wisdom Card -->
+      <section class="relative bg-gradient-to-br from-[#E8EFE6] to-[#F5F7F3] border-l-4 border-[#C9A876] border-y border-r border-[#E5D8C4] rounded-[12px] p-6 custom-shadow">
+        <p class="font-lora italic text-[18px] text-[#3A5A40] text-center leading-relaxed">
+          "Your mind is a garden. The thoughts you cultivate will bloom into your reality."
+        </p>
+      </section>
+
+      <!-- Quick Actions Grid -->
+      <section class="grid grid-cols-2 gap-4">
+        <a href="#" id="action-affirmations" class="flex items-center justify-center gap-2 bg-[#3A5A40] text-white py-[14px] rounded-[24px] font-sans font-semibold text-[14px] active:scale-95 transition-transform">
+          <iconify-icon icon="ph:leaf" class="text-lg"></iconify-icon>
+          Affirmations
+        </a>
+        <a href="#" id="action-sankalpa" class="flex items-center justify-center gap-2 bg-[#3A5A40] text-white py-[14px] rounded-[24px] font-sans font-semibold text-[14px] active:scale-95 transition-transform">
+          <iconify-icon icon="ph:flower-lotus" class="text-lg"></iconify-icon>
+          Sankalpa
+        </a>
+        <a href="#" id="action-journal" class="flex items-center justify-center gap-2 bg-[#3A5A40] text-white py-[14px] rounded-[24px] font-sans font-semibold text-[14px] active:scale-95 transition-transform">
+          <iconify-icon icon="ph:book-open" class="text-lg"></iconify-icon>
+          Journal
+        </a>
+        <a href="#" id="action-visualize" class="flex items-center justify-center gap-2 bg-[#3A5A40] text-white py-[14px] rounded-[24px] font-sans font-semibold text-[14px] active:scale-95 transition-transform">
+          <iconify-icon icon="ph:sun-horizon" class="text-lg"></iconify-icon>
+          Visualize
+        </a>
+      </section>
+
+      <!-- Life Progress Bar -->
+      <section class="space-y-2">
+        <div class="flex justify-between items-end">
+          <span class="font-sans text-[14px] font-bold text-[#C9A876] tracking-tight">
+            36.5% of Your Journey
+          </span>
+        </div>
+        <div class="w-full h-2 bg-[#E5D8C4] rounded-full overflow-hidden">
+          <div class="h-full bg-[#C9A876] rounded-full" style="width: 36.5%"></div>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="space-y-4">
+        <h2 class="font-lora text-[20px] font-semibold text-[#3A5A40] tracking-tight">Recent Activity</h2>
+        <div class="space-y-3">
+          <!-- Card 1 -->
+          <div class="flex items-center gap-4 bg-[#F5F7F3] border border-[#E5D8C4] rounded-[12px] p-4">
+            <div class="w-10 h-10 flex items-center justify-center bg-[#E8EFE6] rounded-full text-[#3A5A40]">
+              <iconify-icon icon="ph:leaf-bold" class="text-xl"></iconify-icon>
+            </div>
+            <div class="flex-1">
+              <p class="font-sans text-[12px] text-[#6B7C6B] uppercase tracking-wider">08:30 AM</p>
+              <p class="font-lora text-[16px] text-[#3A5A40]">Affirmation: I am enough</p>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="flex items-center gap-4 bg-[#F5F7F3] border border-[#E5D8C4] rounded-[12px] p-4">
+            <div class="w-10 h-10 flex items-center justify-center bg-[#E8EFE6] rounded-full text-[#3A5A40]">
+              <iconify-icon icon="ph:flower-lotus-bold" class="text-xl"></iconify-icon>
+            </div>
+            <div class="flex-1">
+              <p class="font-sans text-[12px] text-[#6B7C6B] uppercase tracking-wider">07:45 AM</p>
+              <p class="font-lora text-[16px] text-[#3A5A40]">Sankalpa: I attract abundance</p>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="flex items-center gap-4 bg-[#F5F7F3] border border-[#E5D8C4] rounded-[12px] p-4">
+            <div class="w-10 h-10 flex items-center justify-center bg-[#E8EFE6] rounded-full text-[#3A5A40]">
+              <iconify-icon icon="ph:meditation-bold" class="text-xl"></iconify-icon>
+            </div>
+            <div class="flex-1">
+              <p class="font-sans text-[12px] text-[#6B7C6B] uppercase tracking-wider">06:15 AM</p>
+              <p class="font-lora text-[16px] text-[#3A5A40]">Meditation: Morning Practice</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation & FAB Container -->
+    <div class="fixed bottom-0 left-0 w-full flex flex-col items-center pointer-events-none">
+      
+      <!-- Floating Journal Button -->
+      <a href="#" id="fab-journal" class="w-14 h-14 bg-[#3A5A40] rounded-full flex items-center justify-center fab-shadow border-4 border-[#E8EFE6] pointer-events-auto z-50 mb-[-28px] active:scale-90 transition-transform">
+        <iconify-icon icon="ph:book-open-fill" class="text-white text-2xl"></iconify-icon>
+      </a>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="w-full h-[64px] bg-[#F5F7F3] border-t border-[#E5D8C4] flex items-center justify-around px-2 pb-[4px] pointer-events-auto z-40">
+        <a href="#" id="nav-home" class="flex flex-col items-center justify-center w-14 h-full relative">
+          <iconify-icon icon="ph:house-fill" class="text-[24px] text-[#3A5A40]"></iconify-icon>
+          <div class="absolute bottom-0 w-6 h-[2px] bg-[#C9A876]"></div>
+        </a>
+        <a href="#" id="nav-affirmations" class="flex flex-col items-center justify-center w-14 h-full">
+          <iconify-icon icon="ph:leaf" class="text-[24px] text-[#6B7C6B]"></iconify-icon>
+        </a>
+        <!-- Spacer for FAB -->
+        <div class="w-14 h-full"></div>
+        <a href="#" id="nav-visualize" class="flex flex-col items-center justify-center w-14 h-full">
+          <iconify-icon icon="ph:sun-horizon" class="text-[24px] text-[#6B7C6B]"></iconify-icon>
+        </a>
+        <a href="#" id="nav-garden" class="flex flex-col items-center justify-center w-14 h-full">
+          <iconify-icon icon="ph:plant" class="text-[24px] text-[#6B7C6B]"></iconify-icon>
+        </a>
+      </nav>
+
+      <!-- Safe Area Spacing -->
+      <div class="h-[34px] w-full bg-[#F5F7F3] pointer-events-auto"></div>
+    </div>
+
+  </div>
+</body>
+</html>

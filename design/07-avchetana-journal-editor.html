@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #E8EFE6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-lora {
+      font-family: 'Lora', serif;
+    }
+    .font-sans {
+      font-family: 'Open Sans', sans-serif;
+    }
+    .custom-shadow {
+      box-shadow: 0 2px 8px rgba(58, 90, 64, 0.06);
+    }
+    .mood-btn.active {
+      background-color: #3A5A40 !important;
+      color: #F5F7F3 !important;
+      transform: scale(1.1);
+    }
+    textarea:focus {
+      outline: none;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="w-full h-screen flex flex-col bg-[#E8EFE6]">
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 bg-[#E8EFE6]/80 backdrop-blur-sm z-20">
+      <div class="flex items-center justify-between">
+        <a href="#" id="btn-back" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/50 border border-[#E5D8C4] text-[#3A5A40] active:scale-90 transition-transform">
+          <iconify-icon icon="ph:caret-left-bold" class="text-xl"></iconify-icon>
+        </a>
+        <h1 class="font-lora text-[24px] font-bold text-[#3A5A40]">New Entry</h1>
+        <button id="btn-header-save" class="font-sans font-bold text-[14px] text-[#3A5A40] opacity-60 uppercase tracking-widest">
+          Save
+        </button>
+      </div>
+      
+      <div class="mt-6 flex flex-col space-y-1">
+        <p class="font-sans text-[12px] font-bold text-[#C9A876] uppercase tracking-[0.1em]">
+          March 8, 2026 
+        </p>
+        <p class="font-sans text-[12px] text-[#6B7C6B]">
+          Day 1, Week 2, Q1 • Early Adulthood
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Editor -->
+    <main class="flex-1 flex flex-col overflow-hidden px-6">
+      <!-- Toolbar -->
+      <div class="flex items-center gap-4 py-3 border-b border-[#E5D8C4] mb-4">
+        <button class="w-8 h-8 flex items-center justify-center text-[#3A5A40] active:opacity-50 transition-opacity">
+          <iconify-icon icon="ph:text-b-bold" class="text-xl"></iconify-icon>
+        </button>
+        <button class="w-8 h-8 flex items-center justify-center text-[#3A5A40] active:opacity-50 transition-opacity">
+          <iconify-icon icon="ph:text-italic-bold" class="text-xl"></iconify-icon>
+        </button>
+        <button class="w-8 h-8 flex items-center justify-center text-[#3A5A40] active:opacity-50 transition-opacity">
+          <iconify-icon icon="ph:list-bullets-bold" class="text-xl"></iconify-icon>
+        </button>
+        <div class="h-4 w-[1px] bg-[#E5D8C4] mx-1"></div>
+        <button class="w-8 h-8 flex items-center justify-center text-[#3A5A40] active:opacity-50 transition-opacity">
+          <iconify-icon icon="ph:link-bold" class="text-xl"></iconify-icon>
+        </button>
+      </div>
+
+      <!-- Text Area -->
+      <div class="flex-1 overflow-y-auto mb-6">
+        <textarea 
+          class="w-full h-full bg-transparent font-lora text-[18px] text-[#3A5A40] leading-relaxed resize-none placeholder:text-[#6B7C6B]/40"
+          placeholder="What's on your mind?"
+        ></textarea>
+      </div>
+
+      <!-- Attachments & Metadata (Sticky above Save) -->
+      <div class="shrink-0 pb-6 space-y-6">
+        <!-- Mood Selector -->
+        <div class="space-y-3">
+          <p class="font-sans text-[12px] font-bold text-[#6B7C6B] uppercase tracking-widest">How are you feeling?</p>
+          <div class="flex justify-between items-center bg-[#F5F7F3] p-2 rounded-[16px] border border-[#E5D8C4]">
+            <button class="mood-btn active w-10 h-10 flex flex-col items-center justify-center rounded-xl transition-all">
+              <span class="text-lg">😊</span>
+              <span class="text-[8px] font-bold">10</span>
+            </button>
+            <button class="mood-btn w-10 h-10 flex flex-col items-center justify-center rounded-xl text-[#6B7C6B] transition-all">
+              <span class="text-lg">😌</span>
+              <span class="text-[8px] font-bold">7</span>
+            </button>
+            <button class="mood-btn w-10 h-10 flex flex-col items-center justify-center rounded-xl text-[#6B7C6B] transition-all">
+              <span class="text-lg">🙂</span>
+              <span class="text-[8px] font-bold">5</span>
+            </button>
+            <button class="mood-btn w-10 h-10 flex flex-col items-center justify-center rounded-xl text-[#6B7C6B] transition-all">
+              <span class="text-lg">😔</span>
+              <span class="text-[8px] font-bold">3</span>
+            </button>
+            <button class="mood-btn w-10 h-10 flex flex-col items-center justify-center rounded-xl text-[#6B7C6B] transition-all">
+              <span class="text-lg">😢</span>
+              <span class="text-[8px] font-bold">1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <iconify-icon icon="ph:hash-bold" class="text-[#C9A876]"></iconify-icon>
+            <p class="font-sans text-[12px] font-bold text-[#6B7C6B] uppercase tracking-widest">Tags</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button class="px-3 py-1 bg-[#F5F7F3] border border-[#E5D8C4] rounded-full text-[12px] text-[#C9A876] font-semibold">
+              #gratitude
+            </button>
+            <button class="px-3 py-1 bg-[#F5F7F3] border border-[#E5D8C4] rounded-full text-[12px] text-[#C9A876] font-semibold">
+              #morning
+            </button>
+            <button class="px-3 py-1 border border-[#E5D8C4] rounded-full text-[12px] text-[#6B7C6B] flex items-center gap-1">
+              <iconify-icon icon="ph:plus-bold"></iconify-icon>
+              Add tag
+            </button>
+          </div>
+        </div>
+
+        <!-- Audio -->
+        <button class="w-full flex items-center justify-center gap-3 py-4 bg-[#F5F7F3] border border-dashed border-[#C9A876] rounded-[16px] group active:bg-[#C9A876]/10 transition-colors">
+          <iconify-icon icon="ph:microphone-stage-bold" class="text-2xl text-[#C9A876]"></iconify-icon>
+          <span class="font-sans text-[14px] text-[#3A5A40] font-semibold">Tap to record or upload audio</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="shrink-0 px-6 pb-[34px] bg-[#E8EFE6]">
+      <button id="btn-primary-save" class="w-full h-14 bg-[#3A5A40] text-[#F5F7F3] font-sans font-bold text-[16px] rounded-[24px] shadow-lg shadow-[#3A5A40]/10 active:scale-[0.98] transition-all">
+        Save Entry
+      </button>
+    </footer>
+  </div>
+</body>
+</html>
